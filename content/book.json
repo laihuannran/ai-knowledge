@@ -204,7 +204,8 @@
           "title": "本地聊天和自托管工具",
           "summary": "区分聊天界面、后端服务、本地运行时与模型。",
           "slugs": [
-            "stack-local-clients"
+            "stack-local-clients",
+            "stack-hermes-agent"
           ]
         },
         {

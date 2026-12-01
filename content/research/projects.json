@@ -4152,5 +4152,49 @@
       "pushed_at": null,
       "source": "https://api.github.com/repos/streamlit/streamlit"
     }
+  },
+  {
+    "id": "nousresearch-hermes-agent",
+    "name": "Hermes Agent",
+    "category": "personalagents",
+    "repo": "NousResearch/hermes-agent",
+    "github_url": "https://github.com/NousResearch/hermes-agent",
+    "docs_url": "https://hermes-agent.nousresearch.com/docs/",
+    "role": "可部署的个人 Agent 与任务运行层",
+    "why_learn": "理解模型、工具、记忆与调度如何组成可持续运行的助手。",
+    "mechanism": "接入模型服务，运行工具调用循环，结合持久记忆、Skills 和定时任务执行工作。",
+    "when_use": "希望用已有助手定期整理资料或运行个人工作流程时。",
+    "limits": "结果依赖模型、工具权限与资料质量，外部操作需要适当授权。",
+    "alternatives": [
+      "LangGraph",
+      "Dify"
+    ],
+    "license": {
+      "name": "MIT",
+      "source": "https://github.com/NousResearch/hermes-agent",
+      "note": "按对应版本的许可全文核对。"
+    },
+    "stars": {
+      "count": 267371,
+      "label": "267371",
+      "as_of": "2026-12-01",
+      "source": "https://api.github.com/repos/NousResearch/hermes-agent",
+      "method": "GitHub REST repos.stargazers_count"
+    },
+    "verified_on": "2026-12-01",
+    "sources": [
+      {
+        "title": "Hermes Agent 官方仓库",
+        "url": "https://github.com/NousResearch/hermes-agent"
+      },
+      {
+        "title": "Hermes Agent 官方文档",
+        "url": "https://hermes-agent.nousresearch.com/docs/"
+      },
+      {
+        "title": "Nous Research 发布目录",
+        "url": "https://nousresearch.com/releases"
+      }
+    ]
   }
 ]

@@ -9,14 +9,14 @@ E = html.escape
 PROJECT_CATEGORIES = {
     'appframeworks': '应用与检索框架', 'agents': 'Agent 框架',
     'lowcode': '低代码与自动化', 'codingassistants': '编程 Agent',
-    'client': '应用客户端', 'runtime': '本地模型运行时', 'serving': '推理引擎与集群',
+    'personalagents': '个人 Agent', 'client': '应用客户端', 'runtime': '本地模型运行时', 'serving': '推理引擎与集群',
     'gateway': '模型网关', 'data': '数据、检索与缓存', 'eval': '评测与可观测性',
     'ml': '机器学习基础', 'training': '训练与模型优化', 'browser': '浏览器与电脑操作',
     'generative': '多模态生成', 'realtime': '实时语音交互',
     'frontend': '前端与交互', 'protocol': '工具与协作协议', 'messaging': '消息与事件',
 }
 PROJECT_CHAPTERS = {
-    'LangChain': 'stack-langchain', 'LangGraph': 'stack-langgraph-state',
+    'Hermes Agent': 'stack-hermes-agent', 'LangChain': 'stack-langchain', 'LangGraph': 'stack-langgraph-state',
     'LlamaIndex': 'stack-rag-frameworks', 'Haystack': 'stack-rag-frameworks',
     'Spring AI': 'stack-java-ai', 'LangChain4j': 'stack-java-ai',
     'CrewAI': 'stack-agent-frameworks', 'AutoGen': 'stack-agent-frameworks',
