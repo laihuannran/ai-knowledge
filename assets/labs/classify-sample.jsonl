@@ -1,0 +1,2 @@
+{"method": "rule", "correct": 2, "total": 6, "approx_us_per_title": 0.43, "predictions": ["agent", "unknown", "unknown", "serving", "unknown", "unknown"]}
+{"method": "learned", "correct": 6, "total": 6, "approx_us_per_title": 4.09, "predictions": ["agent", "agent", "serving", "serving", "training", "training"]}

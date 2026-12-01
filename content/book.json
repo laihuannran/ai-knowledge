@@ -46,7 +46,9 @@
           "title": "动手实验：回归、分类和聚类各解决什么问题",
           "summary": "在三组小数据上分别预测数值、预测标签和发现分组，先理解经典机器学习的任务差异。",
           "slugs": [
-            "lab-ml"
+            "lab-ml",
+            "lab-title-classification",
+            "recommendation-ranking"
           ]
         }
       ]
@@ -73,7 +75,8 @@
           "slugs": [
             "rag-parsing",
             "rag-evidence",
-            "deep-rag-corpus"
+            "deep-rag-corpus",
+            "rag-document-access"
           ]
         },
         {
@@ -483,7 +486,8 @@
           "summary": "用同一模型对比短输入和长输入，把 API 流式返回、输入处理、输出生成和设备放在一次请求里观察。",
           "slugs": [
             "lab-inference",
-            "lab-cpu-inference"
+            "lab-cpu-inference",
+            "lab-gpu-serving-load"
           ]
         }
       ]
@@ -615,6 +619,7 @@
           "summary": "资料质量已在入门讲过，这里进入数据生产、合成和 SFT。",
           "slugs": [
             "data-production",
+            "data-correction-rollback",
             "synthetic-data",
             "sft-behavior"
           ]
@@ -729,7 +734,8 @@
           "title": "Agent 遇到重复主题、坏链接和资料冲突怎么办？",
           "summary": "沿一个知识站编辑助手学习需求、工具契约、失败恢复、评测和运维。",
           "slugs": [
-            "agent-delivery-checklist"
+            "agent-delivery-checklist",
+            "lab-editor-project"
           ]
         }
       ]

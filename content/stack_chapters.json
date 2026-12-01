@@ -3171,5 +3171,325 @@
     "related": [
       "lab-inference"
     ]
+  },
+  {
+    "slug": "rag-document-access",
+    "title": "访客搜不到草稿，知识库权限该在哪检查？",
+    "category": "AI 应用",
+    "summary": "编辑和访客都问 Hermes，有些文章只对编辑开放。沿检索、缓存和引用逐步检查，避免把草稿送进访客的回答。",
+    "plain_intro": "编辑和访客都问 Hermes，有些文章只对编辑开放。沿检索、缓存和引用逐步检查，避免把草稿送进访客的回答。",
+    "analogy": "访客查询 Hermes 只得到 public-1，编辑还能读到 private-1。",
+    "nodes": [
+      "确认读者身份",
+      "限制检索范围",
+      "生成带出处的回答",
+      "撤权后重新检查"
+    ],
+    "sections": [
+      {
+        "title": "按文档和片段保存访问范围",
+        "text": "每个片段带原文 ID、版本和访问范围。服务先用已验证身份确定搜索范围，再从允许的资料里取候选。就算搜索服务已过滤，交给模型前仍可核对返回的文档权限。"
+      },
+      {
+        "title": "缓存也要区分访问范围",
+        "text": "同一句问题可能因身份返回不同资料。缓存按授权范围和版本划分，命中时再次核对权限。显示原文或摘要时使用同一访问规则，防止引用标题或片段暴露内部内容。"
+      },
+      {
+        "title": "撤回之后再测一次",
+        "text": "已公开的草稿被撤回时，更新权限来源并使索引或缓存失效。演练同一用户在撤权前后发出同一问题，检查文档是否进入候选、模型输入、缓存和前端引用。本站脚本用两条假资料复现访客与编辑的结果差异。"
+      }
+    ],
+    "example": "访客查询 Hermes 只得到 public-1，编辑还能读到 private-1。",
+    "pitfall": "把小样例的结果直接用于生产。部署前用真实业务样本和运行条件复核。",
+    "question": "检索结果有权限过滤，答案缓存可以共用吗？",
+    "answer": "按授权范围划分缓存，并在读取缓存及引用时重新核对权限。",
+    "takeaway": "按授权范围划分缓存，并在读取缓存及引用时重新核对权限。",
+    "sources": [
+      {
+        "title": "编辑助手实验脚本",
+        "url": "https://laihuannran.github.io/ai-knowledge/assets/labs/editor_project.py"
+      }
+    ],
+    "tags": [
+      "AI 应用"
+    ],
+    "requires": "建议先读前置章节",
+    "date": "2026-12-01",
+    "prerequisites": [
+      "deep-rag-corpus"
+    ],
+    "related": [
+      "deep-rag-corpus"
+    ]
+  },
+  {
+    "slug": "lab-editor-project",
+    "title": "从查目录到审草稿：跑通一个知识站编辑助手",
+    "category": "应用技术栈",
+    "summary": "把前面分开的练习连起来。编辑助手检索可访问资料、写草稿、保存待审状态，再用任务编号排查失败。",
+    "plain_intro": "把前面分开的练习连起来。编辑助手检索可访问资料、写草稿、保存待审状态，再用任务编号排查失败。",
+    "analogy": "运行一次离线实验，核对两种角色的搜索范围及批准后的状态。",
+    "nodes": [
+      "按角色查资料",
+      "生成待审草稿",
+      "重新打开数据库",
+      "批准并验证去重"
+    ],
+    "sections": [
+      {
+        "title": "先在本机跑完整流程",
+        "text": "下载 editor_project.py，运行 python3 editor_project.py。它用两条模拟资料检索，生成草稿并写入 SQLite。程序关闭连接后重新读取草稿，再批准两次，确认第二次不改变状态。输出带资料编号、状态和运行编号。"
+      },
+      {
+        "title": "接真实模型看引用",
+        "text": "本机启动 Ollama 并准备模型后，运行 python3 editor_project.py --model 模型名。文件只把该角色筛选出的测试资料发给本机模型。source_ids 表示应用提供过哪些资料，检查草稿里的实际陈述和引用是否对应这些资料，再人工审稿。"
+      },
+      {
+        "title": "用失败路径验收",
+        "text": "换成不存在的模型名，检查日志中的运行编号和 generate 错误，且没有成功保存的草稿。再分别用访客和编辑查询。上线要用已验证身份、真实权限和持久工作区替换脚本的角色参数与临时数据库。"
+      },
+      {
+        "title": "当前跑到哪一步",
+        "text": "本地已跑通离线检索、模板草稿、重新读取和防重复批准。真实模型的入口已提供，需要运行中的 Ollama；本次环境没有该服务。日志使用教学运行编号，跨服务追踪可继续按 Trace 实验接入。"
+      }
+    ],
+    "example": "运行一次离线实验，核对两种角色的搜索范围及批准后的状态。",
+    "pitfall": "把小样例的结果直接用于生产。部署前用真实业务样本和运行条件复核。",
+    "question": "模型看过两条资料，就能证明两条都被正确引用吗？",
+    "answer": "逐条核对模型写下的陈述是否得到标注出处支持。",
+    "takeaway": "逐条核对模型写下的陈述是否得到标注出处支持。",
+    "sources": [
+      {
+        "title": "下载编辑助手脚本",
+        "url": "https://laihuannran.github.io/ai-knowledge/assets/labs/editor_project.py"
+      },
+      {
+        "title": "Ollama Generate API",
+        "url": "https://docs.ollama.com/api/generate"
+      }
+    ],
+    "tags": [
+      "应用技术栈"
+    ],
+    "requires": "建议先读前置章节",
+    "date": "2026-12-01",
+    "prerequisites": [
+      "agent-delivery-checklist"
+    ],
+    "related": [
+      "agent-delivery-checklist"
+    ]
+  },
+  {
+    "slug": "data-correction-rollback",
+    "title": "一份资料写错了，索引、训练样本和评测题怎样一起改？",
+    "category": "训练与对齐",
+    "summary": "把出差补贴从 100 元更正为 120 元之后，旧页面可能已进知识库、训练样本或评测题。按来源编号找出受影响的产物，再决定如何更新。",
+    "plain_intro": "把出差补贴从 100 元更正为 120 元之后，旧页面可能已进知识库、训练样本或评测题。按来源编号找出受影响的产物，再决定如何更新。",
+    "analogy": "用同一个报销问题分别查询两个索引快照，核对金额和引用版本。",
+    "nodes": [
+      "标记旧来源",
+      "找出衍生产物",
+      "构建并核对新版本",
+      "切换或回退"
+    ],
+    "sections": [
+      {
+        "title": "先找到谁用过旧版本",
+        "text": "用 doc-7:v1 标记旧资料。为片段、提示示例、训练样本和评测题保存来源版本。登记新资料 doc-7:v2 后，列出仍引用 v1 的产物，以及谁在使用这些产物。"
+      },
+      {
+        "title": "练一次更正",
+        "text": "给 v1 和 v2 分别写一个检索索引版本。把评测题答案从 100 改成 120，重新查同一个问题，检查引用指向 v2。训练中的旧样本从下一轮数据集中移除。已经训练出的权重受过旧样本影响，需根据风险决定是否重训、更新或停用。"
+      },
+      {
+        "title": "把回退和撤回分别处理",
+        "text": "发布前记录索引、提示和评测版本，出现故障可以回到上一个仍合规的版本。被撤回的敏感资料要继续禁止使用，即使切回旧索引也应受同一访问策略限制。"
+      }
+    ],
+    "example": "用同一个报销问题分别查询两个索引快照，核对金额和引用版本。",
+    "pitfall": "把小样例的结果直接用于生产。部署前用真实业务样本和运行条件复核。",
+    "question": "删掉训练数据里的旧样本，已经发布的权重会立即变化吗？",
+    "answer": "已发布模型仍需另作更新或撤回，删除数据只会影响后续使用该数据版本的流程。",
+    "takeaway": "已发布模型仍需另作更新或撤回，删除数据只会影响后续使用该数据版本的流程。",
+    "sources": [
+      {
+        "title": "站内训练数据生产原文",
+        "url": "https://laihuannran.github.io/ai-knowledge/articles/data-production.html"
+      }
+    ],
+    "tags": [
+      "训练与对齐"
+    ],
+    "requires": "建议先读前置章节",
+    "date": "2026-12-01",
+    "prerequisites": [
+      "data-production"
+    ],
+    "related": [
+      "data-production"
+    ]
+  },
+  {
+    "slug": "lab-title-classification",
+    "title": "给文章自动分类，规则和小分类器各能答对几道？",
+    "category": "AI 基础",
+    "summary": "把同一批标题分成 Agent、推理和训练。先比较关键词规则和朴素贝叶斯，再用相同办法加入向量或大模型。",
+    "plain_intro": "把同一批标题分成 Agent、推理和训练。先比较关键词规则和朴素贝叶斯，再用相同办法加入向量或大模型。",
+    "analogy": "把 inference cache throughput 交给两种方法，查为什么一个不分类，一个判为推理。",
+    "nodes": [
+      "固定分类与题目",
+      "运行规则基线",
+      "运行学习方法",
+      "比较准确率和耗时"
+    ],
+    "sections": [
+      {
+        "title": "先固定题目再选模型",
+        "text": "下载 classify_lab.py 后运行 python3 classify_lab.py。内置 9 个英文训练标题和 6 个独立测试标题。规则按 agent、gpu、training 三个触发词判断；朴素贝叶斯从训练标题学习每类的词频。"
+      },
+      {
+        "title": "本机实测结果",
+        "text": "规则答对 2/6，其余四条返回 unknown；词频分类器答对 6/6。脚本对同一组题循环计时，并记录每条预测。样例是人工构造，结果只说明这批小题的差异。"
+      },
+      {
+        "title": "怎样扩展成四种方法同题对照",
+        "text": "用实际文章按时间切出训练和测试集。规则、词频、向量近邻、大模型都用同样的标签集合，记录未知类别、准确率、延迟和每千条成本。向量和大模型列目前提供对照设计，未运行。"
+      }
+    ],
+    "example": "把 inference cache throughput 交给两种方法，查为什么一个不分类，一个判为推理。",
+    "pitfall": "把小样例的结果直接用于生产。部署前用真实业务样本和运行条件复核。",
+    "question": "这六题全对，就可以用来给整个知识站分类吗？",
+    "answer": "用真实标题、混合主题和未知类别复测，再决定如何处理低置信度结果。",
+    "takeaway": "用真实标题、混合主题和未知类别复测，再决定如何处理低置信度结果。",
+    "sources": [
+      {
+        "title": "下载分类实验",
+        "url": "https://laihuannran.github.io/ai-knowledge/assets/labs/classify_lab.py"
+      },
+      {
+        "title": "本机运行记录",
+        "url": "https://laihuannran.github.io/ai-knowledge/assets/labs/classify-sample.jsonl"
+      },
+      {
+        "title": "Microsoft ML for Beginners",
+        "url": "https://github.com/microsoft/ML-For-Beginners"
+      }
+    ],
+    "tags": [
+      "AI 基础"
+    ],
+    "requires": "建议先读前置章节",
+    "date": "2026-12-01",
+    "prerequisites": [
+      "lab-ml"
+    ],
+    "related": [
+      "lab-ml"
+    ]
+  },
+  {
+    "slug": "recommendation-ranking",
+    "title": "读完一篇文章，下一篇该怎么推荐？",
+    "category": "AI 应用",
+    "summary": "读者读完 MCP 入门，下一篇可能是工具契约、网关或权限。推荐系统先选出适合的候选，再按当前学习需求排序。",
+    "plain_intro": "读者读完 MCP 入门，下一篇可能是工具契约、网关或权限。推荐系统先选出适合的候选，再按当前学习需求排序。",
+    "analogy": "读完工具契约后重新排序，检查已读文章是否被移出推荐。",
+    "nodes": [
+      "选出可读候选",
+      "判断前置知识",
+      "排列推荐顺序",
+      "收集阅读反馈"
+    ],
+    "sections": [
+      {
+        "title": "候选从哪里来",
+        "text": "先收集同主题文章和读者没看过的后续章节。权限和前置知识是过滤条件。新读者可以先推荐小白主线，并用当前文章或读者主动选的主题解决冷启动。"
+      },
+      {
+        "title": "用三篇文章演练排序",
+        "text": "候选有工具契约、MCP 网关、A2A 审核。假设读者刚读完 MCP 入门，工具契约是紧接的前置内容，先排在网关前。A2A 与当前任务关系较弱，可以排后。先用手写规则建立基线，再考虑学习排序。"
+      },
+      {
+        "title": "评估推荐有没有帮助",
+        "text": "可用历史完读文章做离线对照，检查推荐前几位是否出现下一篇有价值的文章。上线再观察继续阅读、完读和读者反馈，区分被放在第一位带来的点击变化。"
+      }
+    ],
+    "example": "读完工具契约后重新排序，检查已读文章是否被移出推荐。",
+    "pitfall": "把小样例的结果直接用于生产。部署前用真实业务样本和运行条件复核。",
+    "question": "点击率提高就说明读者学得更好吗？",
+    "answer": "结合下一篇完读、反馈和是否满足前置知识一起判断。",
+    "takeaway": "结合下一篇完读、反馈和是否满足前置知识一起判断。",
+    "sources": [
+      {
+        "title": "站内排序指标",
+        "url": "https://laihuannran.github.io/ai-knowledge/articles/retrieval-metrics.html"
+      }
+    ],
+    "tags": [
+      "AI 应用"
+    ],
+    "requires": "建议先读前置章节",
+    "date": "2026-12-01",
+    "prerequisites": [
+      "lab-title-classification"
+    ],
+    "related": [
+      "lab-title-classification"
+    ]
+  },
+  {
+    "slug": "lab-gpu-serving-load",
+    "title": "给模型服务加并发，怎样测首字、显存和吞吐？",
+    "category": "推理设施",
+    "summary": "从 CPU 小模型单次计时往前走一步。固定服务和请求，把并发从 1 增到 4，再同时核对首段等待、吞吐、失败率和设备记录。",
+    "plain_intro": "从 CPU 小模型单次计时往前走一步。固定服务和请求，把并发从 1 增到 4，再同时核对首段等待、吞吐、失败率和设备记录。",
+    "analogy": "保留两次脚本输出和同一时间段的设备记录，对照首段变慢是否伴随失败率上升。",
+    "nodes": [
+      "固定设备模型和输入",
+      "预热并发请求",
+      "收集流式结果",
+      "对照显存和失败率"
+    ],
+    "sections": [
+      {
+        "title": "准备实际服务",
+        "text": "在目标机器启动 Ollama 并准备模型。下载 serving_bench.py，执行 python3 serving_bench.py --model 模型名 --concurrency 1 --count 20，再用相同条件把并发改成 4。记录设备、模型、量化类型、引擎版本与并行配置。"
+      },
+      {
+        "title": "读懂脚本与设备输出",
+        "text": "脚本报告成功请求的首段可见文本 P95、总生成 token 吞吐和失败率。服务端需要另行记录请求排队。用设备工具同步观察显存，在 NVIDIA 环境可另存 nvidia-smi 的显存时间序列。计时与显存的采集时间对齐。"
+      },
+      {
+        "title": "避免误解对比",
+        "text": "脚本先预热，用同一提示词会带来缓存影响。压测报告要注明这一点，再用不同代表性提示补测。20 条请求只用于演练流程。当前环境无 Ollama 服务及 NVIDIA GPU，尚未采集真实并发和显存数据。"
+      }
+    ],
+    "example": "保留两次脚本输出和同一时间段的设备记录，对照首段变慢是否伴随失败率上升。",
+    "pitfall": "把小样例的结果直接用于生产。部署前用真实业务样本和运行条件复核。",
+    "question": "并发增加后总吞吐变高，意味着每位读者都更快吗？",
+    "answer": "吞吐、首段延迟和失败率需要同时看。",
+    "takeaway": "吞吐、首段延迟和失败率需要同时看。",
+    "sources": [
+      {
+        "title": "下载并发压测脚本",
+        "url": "https://laihuannran.github.io/ai-knowledge/assets/labs/serving_bench.py"
+      },
+      {
+        "title": "Ollama Generate API",
+        "url": "https://docs.ollama.com/api/generate"
+      }
+    ],
+    "tags": [
+      "推理设施"
+    ],
+    "requires": "建议先读前置章节",
+    "date": "2026-12-01",
+    "prerequisites": [
+      "lab-cpu-inference"
+    ],
+    "related": [
+      "lab-cpu-inference"
+    ]
   }
 ]
