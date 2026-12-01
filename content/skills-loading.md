@@ -67,6 +67,10 @@ scripts 可以放重复计算或转换格式的程序，例如统计各类咨询
 
 如果输出仍没有待跟进事项，先检查产品有没有发现技能，再看任务是否匹配描述、正文是否读取、模板和附录路径是否有效，然后才检查助手有没有按步骤执行。还要核对脚本、连接器等条件是否具备。记录技能版本、选用原因、读取的附件和失败阶段，通常比不断加长同一句要求更有用。排查日志只需足够定位问题的文件标识与状态，不必把整本内部手册复制进去；技能效果来自正确内容在合适时机被读到并执行。
 
+## 试读一份完整的知识站编辑 Skill
+
+文末提供 knowledge-draft/SKILL.md。开头两项字段用来说明技能叫什么、适合何时使用。正文列出查重、找出处、写草稿和等待审核的步骤。可以给助手一个新主题，再给一个已收录主题，对照两次输出。工具是否能读取资料仍由运行环境授权。
+
 ## 图解：渐进披露的读取层次
 
 ![先路由再读取细节，减少无关上下文，但不保证路由必然正确。](../dist/diagrams/skills-loading-detail-1.svg)
@@ -118,5 +122,7 @@ scripts 可以放重复计算或转换格式的程序，例如统计各类咨询
 - [Agent Skills 格式](https://agentskills.io/specification)
 - [渐进披露概览](https://agentskills.io/home)
 - [客户端加载集成](https://agentskills.io/client-implementation/adding-skills-support)
+- [下载知识站编辑 SKILL.md](https://laihuannran.github.io/ai-knowledge/assets/labs/knowledge-draft/SKILL.md)
+- [Agent Skills 规范仓库](https://github.com/agentskills/agentskills)
 
 原创讲解；图示和类比经过简化，数字示例不代表实测。工具功能以对应版本官方资料为准。

@@ -227,11 +227,12 @@
         {
           "id": "tools-mcp-series",
           "title": "深入 MCP：请求、工具与授权",
-          "summary": "已有工具概念后，再阅读连接生命周期、契约和授权治理。",
+          "summary": "依次学习连接、工具契约、授权和网关。",
           "slugs": [
             "mcp-session-lifecycle",
             "mcp-tools-contract",
-            "mcp-auth-governance"
+            "mcp-auth-governance",
+            "mcp-gateway"
           ]
         },
         {
