@@ -16,7 +16,7 @@
 
 <details><summary>展开前置阅读建议</summary>
 
-- [MCP、A2A 与 Skills：接口、委派和方法为什么要分开](stack-protocols.md)
+- [Agent 怎样接工具、请同伴帮忙、按步骤做事？认识 MCP、A2A 和 Skills](stack-protocols.md)
 
 </details>
 

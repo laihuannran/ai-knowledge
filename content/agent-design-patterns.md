@@ -16,7 +16,7 @@
 
 <details><summary>展开前置阅读建议</summary>
 
-- [ReAct：让下一步行动受观察结果约束](stack-react-pattern.md)
+- [Agent 查不到资料，下一步怎么办？认识 ReAct](stack-react-pattern.md)
 - [Agent 和工作流：从回答问题到执行任务](agent.md)
 
 </details>

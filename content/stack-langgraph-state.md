@@ -122,7 +122,7 @@
 
 ## 关联阅读
 
-- [LangChain：统一接口之后，系统责任仍在哪里](stack-langchain.md)
+- [LangChain 能帮你接上模型和检索，还要自己写哪些规则？](stack-langchain.md)
 - [LangGraph 恢复：为什么保存进度仍可能重复退款](stack-langgraph-recovery.md)
 
 ## 原始资料

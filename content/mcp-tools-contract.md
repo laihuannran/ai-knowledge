@@ -16,7 +16,7 @@
 
 <details><summary>展开前置阅读建议</summary>
 
-- [MCP、A2A 与 Skills：接口、委派和方法为什么要分开](stack-protocols.md)
+- [Agent 怎样接工具、请同伴帮忙、按步骤做事？认识 MCP、A2A 和 Skills](stack-protocols.md)
 - [Codex：模型、执行框架与客户端怎样组成编程助手](stack-codex.md)
 
 </details>
@@ -138,7 +138,7 @@ MCP 解决应用与能力服务怎样交流。Host 可以把 MCP 工具说明转
 ## 关联阅读
 
 - [MCP 授权治理：身份成立之后还要核对什么](mcp-auth-governance.md)
-- [MCP、A2A 与 Skills：接口、委派和方法为什么要分开](stack-protocols.md)
+- [Agent 怎样接工具、请同伴帮忙、按步骤做事？认识 MCP、A2A 和 Skills](stack-protocols.md)
 
 ## 原始资料
 

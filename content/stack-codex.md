@@ -120,8 +120,8 @@ Skill通常提供检查步骤、参考资料和脚本。例如安全审查Skill�
 
 ## 关联阅读
 
-- [MCP、A2A 与 Skills：接口、委派和方法为什么要分开](stack-protocols.md)
-- [ReAct：让下一步行动受观察结果约束](stack-react-pattern.md)
+- [Agent 怎样接工具、请同伴帮忙、按步骤做事？认识 MCP、A2A 和 Skills](stack-protocols.md)
+- [Agent 查不到资料，下一步怎么办？认识 ReAct](stack-react-pattern.md)
 
 ## 原始资料
 

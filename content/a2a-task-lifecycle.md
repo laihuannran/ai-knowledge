@@ -16,7 +16,7 @@
 
 <details><summary>展开前置阅读建议</summary>
 
-- [MCP、A2A 与 Skills：接口、委派和方法为什么要分开](stack-protocols.md)
+- [Agent 怎样接工具、请同伴帮忙、按步骤做事？认识 MCP、A2A 和 Skills](stack-protocols.md)
 - [A2A 发现：从代理名片到可协作契约](a2a-discovery.md)
 
 </details>
@@ -106,7 +106,7 @@
 
 ## 关联阅读
 
-- [MCP、A2A 与 Skills：接口、委派和方法为什么要分开](stack-protocols.md)
+- [Agent 怎样接工具、请同伴帮忙、按步骤做事？认识 MCP、A2A 和 Skills](stack-protocols.md)
 - [MCP 生命周期：从连接想象转向请求契约](mcp-session-lifecycle.md)
 
 ## 原始资料

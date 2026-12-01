@@ -114,7 +114,7 @@
 
 ## 关联阅读
 
-- [一次请求怎样跨过 P 与 D：拆分推理的收益和账单](deep-pd-trace.md)
+- [一台机器处理输入，另一台生成答案：它们要交接什么？](deep-pd-trace.md)
 - [一次模型请求穿过网关的全过程](deep-gateway-lifecycle.md)
 
 ## 原始资料

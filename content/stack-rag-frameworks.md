@@ -121,7 +121,7 @@ RAG 可以先找资料，再让模型据此回答，但前提是知道资料身�
 
 ## 关联阅读
 
-- [LangChain：统一接口之后，系统责任仍在哪里](stack-langchain.md)
+- [LangChain 能帮你接上模型和检索，还要自己写哪些规则？](stack-langchain.md)
 - [Spring AI 与 LangChain4j：AI 应用怎样接上熟悉的 Java 后端](stack-java-ai.md)
 - [Dify、n8n 与 Flowise：画出来的流程并不是同一种系统](stack-lowcode.md)
 

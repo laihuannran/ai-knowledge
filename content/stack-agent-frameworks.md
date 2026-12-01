@@ -106,8 +106,8 @@ AutoGen 曾推动多助手通过消息协作的做法，因此旧文章和案例
 
 ## 关联阅读
 
-- [LangChain：统一接口之后，系统责任仍在哪里](stack-langchain.md)
-- [ReAct：让下一步行动受观察结果约束](stack-react-pattern.md)
+- [LangChain 能帮你接上模型和检索，还要自己写哪些规则？](stack-langchain.md)
+- [Agent 查不到资料，下一步怎么办？认识 ReAct](stack-react-pattern.md)
 - [LangGraph：把工单处理变成可以解释的状态图](stack-langgraph-state.md)
 
 ## 原始资料

@@ -16,7 +16,7 @@
 
 <details><summary>展开前置阅读建议</summary>
 
-- [MCP、A2A 与 Skills：接口、委派和方法为什么要分开](stack-protocols.md)
+- [Agent 怎样接工具、请同伴帮忙、按步骤做事？认识 MCP、A2A 和 Skills](stack-protocols.md)
 - [Codex：模型、执行框架与客户端怎样组成编程助手](stack-codex.md)
 
 </details>
@@ -111,7 +111,7 @@ scripts 可以放重复计算或转换格式的程序，例如统计各类咨询
 ## 关联阅读
 
 - [Skills 组合：让方法、流程和工具各负其责](skills-composition.md)
-- [MCP、A2A 与 Skills：接口、委派和方法为什么要分开](stack-protocols.md)
+- [Agent 怎样接工具、请同伴帮忙、按步骤做事？认识 MCP、A2A 和 Skills](stack-protocols.md)
 
 ## 原始资料
 

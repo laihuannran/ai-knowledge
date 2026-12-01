@@ -17,7 +17,7 @@
 <details><summary>展开前置阅读建议</summary>
 
 - [Agent 和工作流：从回答问题到执行任务](agent.md)
-- [MCP、A2A 与 Skills：接口、委派和方法为什么要分开](stack-protocols.md)
+- [Agent 怎样接工具、请同伴帮忙、按步骤做事？认识 MCP、A2A 和 Skills](stack-protocols.md)
 
 </details>
 
@@ -130,7 +130,7 @@ Kimi 可指产品或模型系列。Kimi Code CLI 是终端入口，官方文档�
 
 ## 关联阅读
 
-- [Claude Desktop、Claude Code 与模型 API：不要把入口当成能力边界](stack-claude.md)
+- [用 Claude 聊天、改项目、接进自己的应用，分别怎么做？](stack-claude.md)
 - [Codex：模型、执行框架与客户端怎样组成编程助手](stack-codex.md)
 - [Hermes Agent 怎样记住偏好、复用技能和定时执行](stack-hermes-agent.md)
 - [Harness：让模型持续工作的运行环境](harness-runtime.md)

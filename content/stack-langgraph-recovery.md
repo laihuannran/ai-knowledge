@@ -121,7 +121,7 @@ LangGraph 恢复中断时，中断所在节点中的部分代码可能重新运�
 
 ## 关联阅读
 
-- [LangChain：统一接口之后，系统责任仍在哪里](stack-langchain.md)
+- [LangChain 能帮你接上模型和检索，还要自己写哪些规则？](stack-langchain.md)
 - [LangGraph：把工单处理变成可以解释的状态图](stack-langgraph-state.md)
 
 ## 原始资料

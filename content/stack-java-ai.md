@@ -108,7 +108,7 @@ AI工具收到格式正确的工单号，就能关闭工单吗？
 ## 关联阅读
 
 - [LlamaIndex 与 Haystack：向量库之外，RAG 还缺哪些工作](stack-rag-frameworks.md)
-- [LangChain：统一接口之后，系统责任仍在哪里](stack-langchain.md)
+- [LangChain 能帮你接上模型和检索，还要自己写哪些规则？](stack-langchain.md)
 - [Open WebUI、LibreChat、Ollama 与 llama.cpp：本地 AI 的四层地图](stack-local-clients.md)
 
 ## 原始资料

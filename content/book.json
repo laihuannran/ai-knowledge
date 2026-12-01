@@ -284,7 +284,7 @@
         },
         {
           "id": "lab-agent-chapter",
-          "title": "动手实验：Agent 怎样交付一份有出处的草稿",
+          "title": "同一份草稿任务：固定脚本和 Agent 分别怎么做？",
           "summary": "用同一个公开仓库任务对照固定工作流和模型驱动的 Agent，检查它们读取和交付的证据。",
           "slugs": [
             "lab-agent"
@@ -467,7 +467,7 @@
         },
         {
           "id": "lab-inference-chapter",
-          "title": "动手实验：从应用请求到推理引擎和显存",
+          "title": "同一个模型收到长短两份输入，时间花在哪？",
           "summary": "用同一模型对比短输入和长输入，把 API 流式返回、输入处理、输出生成和设备放在一次请求里观察。",
           "slugs": [
             "lab-inference"
@@ -710,7 +710,7 @@
         },
         {
           "id": "agent-delivery-checklist-chapter",
-          "title": "Agent 应用开发验收：从知识站编辑助手到上线",
+          "title": "Agent 遇到重复主题、坏链接和资料冲突怎么办？",
           "summary": "沿一个知识站编辑助手学习需求、工具契约、失败恢复、评测和运维。",
           "slugs": [
             "agent-delivery-checklist"

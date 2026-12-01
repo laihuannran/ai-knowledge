@@ -106,7 +106,7 @@ Flowise 面向开发者和实施团队，用画布组织模型、检索、工具
 ## 关联阅读
 
 - [LlamaIndex 与 Haystack：向量库之外，RAG 还缺哪些工作](stack-rag-frameworks.md)
-- [MCP、A2A 与 Skills：接口、委派和方法为什么要分开](stack-protocols.md)
+- [Agent 怎样接工具、请同伴帮忙、按步骤做事？认识 MCP、A2A 和 Skills](stack-protocols.md)
 - [Agent 框架怎么选：先比较执行语义，再比较生态](stack-agent-frameworks.md)
 
 ## 原始资料
