@@ -209,6 +209,14 @@
           ]
         },
         {
+          "id": "tools-agent-product-field-guide",
+          "title": "代表性 Agent 产品专题",
+          "summary": "对照模型、终端与应用入口，用同一任务观察执行。",
+          "slugs": [
+            "agent-product-field-guide"
+          ]
+        },
+        {
           "id": "tools-mcp-series",
           "title": "深入 MCP：请求、工具与授权",
           "summary": "已有工具概念后，再阅读连接生命周期、契约和授权治理。",
