@@ -721,7 +721,8 @@
           "title": "用企业案例检查整条链路",
           "summary": "从用户需求走到证据、草稿、审核、回写与交付回执。",
           "slugs": [
-            "enterprise-agent-case"
+            "enterprise-agent-case",
+            "customer-service-order-agent"
           ]
         },
         {
