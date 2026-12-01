@@ -51,6 +51,8 @@
 
 题一给已经收录的 Hermes Agent，应该找到已有正文。题二给打不开的来源，应该返回缺资料。题三给内容冲突的两份资料，应该列出冲突并等待人工复核。逐项记录预期状态、实际状态、工具结果和是否生成草稿。
 
+可从文末下载 editor_lab.py，运行 python3 editor_lab.py。脚本用模拟资料跑三种异常和一种待审场景，逐个断言终止状态并输出工具记录。真实模型和联网读取需要在后续练习中接入。
+
 ## 接模型后的评测
 
 固定输入、模型和工具版本，记录引用准确率、任务成功率、人工退回率和工具错误率。升级模型后重新跑同一批，检查失败发生在检索、判断还是执行。
@@ -92,5 +94,6 @@
 
 - [Hello-Agents](https://github.com/datawhalechina/hello-agents)
 - [LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)
+- [下载离线验收脚本](https://laihuannran.github.io/ai-knowledge/assets/labs/editor_lab.py)
 
 原创讲解；图示和类比经过简化，数字示例不代表实测。工具功能以对应版本官方资料为准。
