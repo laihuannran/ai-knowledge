@@ -707,6 +707,14 @@
           "slugs": [
             "wiki-curation-map"
           ]
+        },
+        {
+          "id": "agent-delivery-checklist-chapter",
+          "title": "Agent 应用开发验收：从知识站编辑助手到上线",
+          "summary": "沿一个知识站编辑助手学习需求、工具契约、失败恢复、评测和运维。",
+          "slugs": [
+            "agent-delivery-checklist"
+          ]
         }
       ]
     },
