@@ -273,6 +273,9 @@
             "a2a-task-lifecycle",
             "a2a-trust-boundaries",
             "agent-review-ui",
+            "agent-review-resume",
+            "agent-tool-openapi",
+            "agent-trace-debug",
             "agent-network-payment"
           ]
         },

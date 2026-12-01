@@ -2471,5 +2471,170 @@
     "related": [
       "a2a-discovery"
     ]
+  },
+  {
+    "slug": "agent-review-resume",
+    "title": "关掉审稿页再打开，Agent 任务怎样接着走？",
+    "category": "应用技术栈",
+    "summary": "编辑看到 Hermes 草稿后关掉页面，回来时应能读到同一份草稿。连续点两次批准，也只应留下一个批准结果。",
+    "plain_intro": "编辑看到 Hermes 草稿后关掉页面，回来时应能读到同一份草稿。连续点两次批准，也只应留下一个批准结果。",
+    "analogy": "想象编辑部把一份草稿连同处理记录交给下一位编辑。",
+    "nodes": [
+      "保存待审草稿",
+      "重新打开并读取",
+      "批准写入事务",
+      "检查重复点击"
+    ],
+    "sections": [
+      {
+        "title": "把草稿留在服务端",
+        "text": "生成草稿时保存任务编号、草稿正文、版本和待审状态。页面重开时按编号获取服务端保存的状态。审核超时可以继续保留草稿，并按产品规则重新分配或提醒。"
+      },
+      {
+        "title": "在同一个事务里检查状态和写记录",
+        "text": "批准时先核对用户身份、草稿版本和待审状态。示例用 SQLite 的条件更新和唯一键，把状态更新及批准记录放在同一个事务内。第二次批准遇到已批准状态，直接返回当前结果。"
+      },
+      {
+        "title": "用 Python 跑三种情况",
+        "text": "从文末下载 review_lab.py，然后运行 python3 review_lab.py。脚本关闭数据库连接再重开，模拟重连。接着故意让批准记录写入失败，检查状态是否回到待审。最后执行两次批准，核对只有一条记录。"
+      },
+      {
+        "title": "真实发布单独处理",
+        "text": "实验演示本地审批状态。真实发布还要记录每个发布请求的唯一编号，并确认下游是否支持用该编号去重。若请求超时后不知道有没有成功，先查询下游结果再决定是否重试。"
+      }
+    ],
+    "example": "执行脚本观察重连、事务回滚和重复批准。",
+    "pitfall": "界面显示成功后，仍要核对服务端状态与实际记录。",
+    "question": "刷新页面时去哪里取草稿？",
+    "answer": "按任务编号向服务端读取草稿和审核状态。",
+    "takeaway": "按任务编号向服务端读取草稿和审核状态。",
+    "sources": [
+      {
+        "title": "下载审批恢复实验",
+        "url": "https://laihuannran.github.io/ai-knowledge/assets/labs/review_lab.py"
+      }
+    ],
+    "tags": [
+      "Agent",
+      "编辑助手"
+    ],
+    "requires": "建议先读 Agent 审稿页",
+    "date": "2026-12-01",
+    "prerequisites": [
+      "agent-review-ui"
+    ],
+    "related": [
+      "agent-review-ui"
+    ]
+  },
+  {
+    "slug": "agent-tool-openapi",
+    "title": "同一个查文章功能，怎么接到模型和 MCP？",
+    "category": "应用技术栈",
+    "summary": "编辑助手需要按主题查文章。可以直接调现成 HTTP 服务，也可以由 MCP Server 把同一服务包装成工具。",
+    "plain_intro": "编辑助手需要按主题查文章。可以直接调现成 HTTP 服务，也可以由 MCP Server 把同一服务包装成工具。",
+    "analogy": "想象编辑部把一份草稿连同处理记录交给下一位编辑。",
+    "nodes": [
+      "模型提出查文章",
+      "运行层验证参数",
+      "调用 HTTP 服务",
+      "返回文章给模型"
+    ],
+    "sections": [
+      {
+        "title": "HTTP 服务与 OpenAPI",
+        "text": "假设已有 GET /articles?topic=Hermes。OpenAPI 文档可以说明路径、topic 参数类型、鉴权和返回字段。运行时仍由应用发 HTTP 请求，并检查结果或错误。"
+      },
+      {
+        "title": "直接调用的路径",
+        "text": "向模型声明一个 search_articles 工具，参数 topic 是字符串。模型提出调用后，应用校验参数及访问权限，发 GET 请求，再把结果交回模型。"
+      },
+      {
+        "title": "走 MCP 的路径",
+        "text": "MCP Server 将 search_articles 暴露成工具。客户端发现工具并调用，服务端检查权限，转调同一个 HTTP 服务。模型和工具之间的参数映射仍由应用或客户端负责。"
+      },
+      {
+        "title": "用同一组输入对查",
+        "text": "拿 Hermes、空主题、无权限账号各跑一次。比较两条路径返回的结果、错误类型和授权决策。"
+      }
+    ],
+    "example": "沿着同一条查文章请求，标出谁提出调用、谁真的发 HTTP 请求。",
+    "pitfall": "界面显示成功后，仍要核对服务端状态与实际记录。",
+    "question": "有 OpenAPI 文档就会自动调用服务吗？",
+    "answer": "应用需要读懂接口描述、验证请求并执行调用。",
+    "takeaway": "应用需要读懂接口描述、验证请求并执行调用。",
+    "sources": [
+      {
+        "title": "OpenAPI 规范",
+        "url": "https://spec.openapis.org/oas/v3.1.1.html"
+      },
+      {
+        "title": "MCP 规范仓库",
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol"
+      }
+    ],
+    "tags": [
+      "Agent",
+      "编辑助手"
+    ],
+    "requires": "建议先读 Agent 审稿页",
+    "date": "2026-12-01",
+    "prerequisites": [
+      "agent-review-resume"
+    ],
+    "related": [
+      "agent-review-resume"
+    ]
+  },
+  {
+    "slug": "agent-trace-debug",
+    "title": "草稿引错文章，沿执行记录去哪查？",
+    "category": "应用技术栈",
+    "summary": "Hermes 草稿引用了一篇旧文章。我们按任务编号找回查目录、读来源、写草稿和审核的记录，找出错误首次出现在哪一步。",
+    "plain_intro": "Hermes 草稿引用了一篇旧文章。我们按任务编号找回查目录、读来源、写草稿和审核的记录，找出错误首次出现在哪一步。",
+    "analogy": "想象编辑部把一份草稿连同处理记录交给下一位编辑。",
+    "nodes": [
+      "定位任务编号",
+      "对照检索输出",
+      "核对草稿引用",
+      "检查审核结果"
+    ],
+    "sections": [
+      {
+        "title": "先定位是哪一次运行",
+        "text": "用任务编号查到实际运行和对应 trace。可以按检索、写稿、委托审核拆成多个 span，每个 span 记录动作、耗时、状态和必要的关联编号。正文和凭据按权限与保留策略处理。"
+      },
+      {
+        "title": "看错误最早在哪出现",
+        "text": "如果检索工具拿回的就是旧文章，查检索条件和索引更新时间。如果检索返回新文章，草稿却引用旧链接，查提交给模型的材料及其输出。如果审核指出了错误，成稿仍保留旧链接，核对审核结果是否合并到当前草稿版本。"
+      },
+      {
+        "title": "把修复留成一条回归样例",
+        "text": "固定旧文与新文、输入日期和预期引用。重跑任务，确认新文被选中。另加一例审核超时，检查草稿保留以及前端是否显示待处理状态。"
+      }
+    ],
+    "example": "给同一个主题放两份不同年份的政策，观察检索输出里有没有日期。",
+    "pitfall": "界面显示成功后，仍要核对服务端状态与实际记录。",
+    "question": "只看最终草稿，能知道引用为什么出错吗？",
+    "answer": "按任务记录逐步核对工具返回、模型输入、草稿输出和审核结果。",
+    "takeaway": "按任务记录逐步核对工具返回、模型输入、草稿输出和审核结果。",
+    "sources": [
+      {
+        "title": "OpenTelemetry Trace 文档",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      }
+    ],
+    "tags": [
+      "Agent",
+      "编辑助手"
+    ],
+    "requires": "建议先读 Agent 审稿页",
+    "date": "2026-12-01",
+    "prerequisites": [
+      "agent-tool-openapi"
+    ],
+    "related": [
+      "agent-tool-openapi"
+    ]
   }
 ]
