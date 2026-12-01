@@ -62,6 +62,10 @@ LangChain 生态把主 Agent 统筹子 Agent 称为 Supervisor / Subagents。Ope
 
 逐条核对引用支持了几个陈述，记录总耗时、工具调用次数、模型 token 和未完成原因。若独立核对改善了引用或缩短了耗时，再权衡额外成本。两个子任务需要频繁交换中间结果时，先看单 Agent 基线。这里提供可复现方案，暂无真实模型横评数据。
 
+## 公开工程案例：给多个 Agent 框架加上统一监控
+
+OpenTelemetry 在 2026 年 11 月 12 日发布案例。主 Agent 管状态和步骤，研究、计划、实现与验证由不同角色承担。Weaver 用来检查实际发出的遥测字段是否符合 GenAI 约定，工程师审核计划和最终改动。我们做知识站核对时可以照着问：子 Agent 返回什么，由谁检查，检查结果怎样影响交付。案例是团队公开的实现记录。
+
 ## 读完先记住这一句
 
 让主 Agent 负责最终交付，给子 Agent 可独立核对的题目和明确的返回要求。
@@ -93,5 +97,6 @@ LangChain 生态把主 Agent 统筹子 Agent 称为 Supervisor / Subagents。Ope
 - [Claude Code 子 Agent 官方文档](https://code.claude.com/docs/en/sub-agents)
 - [LangGraph 仓库关注度数据](https://api.github.com/repos/langchain-ai/langgraph)
 - [OpenAI Agents SDK 仓库关注度数据](https://api.github.com/repos/openai/openai-agents-python)
+- [OpenTelemetry 多 Agent 工程案例](https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/)
 
 原创讲解；图示和类比经过简化，数字示例不代表实测。工具功能以对应版本官方资料为准。

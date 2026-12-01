@@ -470,7 +470,8 @@
           "slugs": [
             "pd-disaggregation",
             "pd-kv-capacity",
-            "deep-pd-trace"
+            "deep-pd-trace",
+            "inference-cluster-request"
           ]
         },
         {
@@ -697,6 +698,7 @@
           "summary": "在执行可靠性和具体产品之后，再综合上下文、权限、预算与审计。",
           "slugs": [
             "harness-runtime",
+            "agent-sandbox",
             "agent-security-boundaries"
           ]
         },
