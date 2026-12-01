@@ -178,7 +178,8 @@
           "title": "什么时候需要多个 Agent",
           "summary": "单个 Agent 和状态机制清楚后，再比较协作收益与协调成本。",
           "slugs": [
-            "multi-agent-coordination"
+            "multi-agent-coordination",
+            "agent-supervisor-subagents"
           ]
         }
       ]
