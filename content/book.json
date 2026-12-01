@@ -242,7 +242,8 @@
           "slugs": [
             "skills-loading",
             "skills-composition",
-            "skills-evaluation"
+            "skills-evaluation",
+            "agent-project-instructions"
           ]
         },
         {
@@ -270,7 +271,9 @@
             "protocol-landscape",
             "a2a-discovery",
             "a2a-task-lifecycle",
-            "a2a-trust-boundaries"
+            "a2a-trust-boundaries",
+            "agent-review-ui",
+            "agent-network-payment"
           ]
         },
         {

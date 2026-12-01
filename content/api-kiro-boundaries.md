@@ -79,6 +79,10 @@ CLI可以自动运行任务，但它仍可能读目录、调用工具并维护�
 
 若目标是为多个业务应用提供模型网关，应另外选择有公开推理接口说明的服务。网关需要知道消息格式、鉴权和用量，智能体产品集成则还关心任务与工具。本例用于解释角色，没有真实账号测试；后续官方新增能力时，应依据配置字段和支持政策更新判断。
 
+## 沿一次编辑器会话看 ACP
+
+在编辑器选择兼容的编程 Agent，先建立会话，再请它为知识站草稿定位目录。编辑器可以展示 Agent 返回的进度与工具调用。命令需要授权时，客户端可以按支持的协议功能展示请求，交给用户决定。要中断时，由客户端发出取消请求，然后核对任务停在何处，并用 Git 状态检查是否已有文件改动。
+
 ## 图解：证据判读顺序
 
 ![缺少正式契约时，不把社区观察提升为官方规范。](../dist/diagrams/api-kiro-boundaries-detail-1.svg)
@@ -133,5 +137,6 @@ Kiro支持ACP和MCP，能否推出它提供通用模型REST服务？
 - [Kiro MCP](https://kiro.dev/docs/mcp/)
 - [Kiro MCP配置](https://kiro.dev/docs/mcp/configuration/)
 - [Kiro CLI命令与版本](https://kiro.dev/docs/cli/reference/cli-commands/)
+- [Agent Client Protocol 官方文档](https://agentclientprotocol.com/get-started/introduction)
 
 原创讲解；图示和类比经过简化，数字示例不代表实测。工具功能以对应版本官方资料为准。
