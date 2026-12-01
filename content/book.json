@@ -225,7 +225,8 @@
           "title": "代表性 Agent 产品专题",
           "summary": "对照模型、终端与应用入口，用同一任务观察执行。",
           "slugs": [
-            "agent-product-field-guide"
+            "agent-product-field-guide",
+            "model-capability-selection"
           ]
         },
         {
@@ -316,7 +317,8 @@
           "summary": "把模型、框架、数据库、运行时和产品放到不同层次。",
           "slugs": [
             "industry-stack",
-            "cloud-local-case"
+            "cloud-local-case",
+            "model-artifact-deployment"
           ]
         },
         {
@@ -554,7 +556,8 @@
             "routing-evaluation",
             "cache-routing",
             "retry-circuit",
-            "deep-routing-policy"
+            "deep-routing-policy",
+            "lab-application-model-routing"
           ]
         }
       ]
@@ -735,7 +738,8 @@
           "summary": "沿一个知识站编辑助手学习需求、工具契约、失败恢复、评测和运维。",
           "slugs": [
             "agent-delivery-checklist",
-            "lab-editor-project"
+            "lab-editor-project",
+            "agent-task-economics"
           ]
         }
       ]
