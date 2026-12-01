@@ -40,6 +40,14 @@
           "slugs": [
             "vectors-cosine"
           ]
+        },
+        {
+          "id": "lab-ml-chapter",
+          "title": "动手实验：回归、分类和聚类各解决什么问题",
+          "summary": "在三组小数据上分别预测数值、预测标签和发现分组，先理解经典机器学习的任务差异。",
+          "slugs": [
+            "lab-ml"
+          ]
         }
       ]
     },
@@ -273,6 +281,14 @@
             "deep-research-evidence",
             "rag-debug-playbook"
           ]
+        },
+        {
+          "id": "lab-agent-chapter",
+          "title": "动手实验：Agent 怎样交付一份有出处的草稿",
+          "summary": "用同一个公开仓库任务对照固定工作流和模型驱动的 Agent，检查它们读取和交付的证据。",
+          "slugs": [
+            "lab-agent"
+          ]
         }
       ]
     },
@@ -447,6 +463,14 @@
             "pd-disaggregation",
             "pd-kv-capacity",
             "deep-pd-trace"
+          ]
+        },
+        {
+          "id": "lab-inference-chapter",
+          "title": "动手实验：从应用请求到推理引擎和显存",
+          "summary": "用同一模型对比短输入和长输入，把 API 流式返回、输入处理、输出生成和设备放在一次请求里观察。",
+          "slugs": [
+            "lab-inference"
           ]
         }
       ]
@@ -625,6 +649,14 @@
           "slugs": [
             "wiki-finetuning-workbenches",
             "wiki-deepspeed-stack"
+          ]
+        },
+        {
+          "id": "lab-train-chapter",
+          "title": "动手实验：从字元统计到一个会续写的小模型",
+          "summary": "用字符切分和相邻字符计数做一次完整的小型训练，对照训练前后的下一字符概率。",
+          "slugs": [
+            "lab-train"
           ]
         }
       ]

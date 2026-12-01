@@ -209,6 +209,7 @@ class BookEdition:
         review = self.learning_review
         out = '<header class="page-heading"><p class="eyebrow">READ IN ORDER / THEN GO DEEPER</p><h1>先走一条主线，<br>再把知识逐层展开。</h1><p>零基础从下方主线开始；读过概念以后，再按完整目录或专题继续深入。无需先学训练、数学和部署。</p></header>'
         out += self.beginner_route() + self.reading_stages()
+        out += '<section class="guide-intro" id="labs"><h2>可选动手实验</h2><p>可以先看执行过程和结果。想复现时，再下载 Python 脚本。</p><ul><li><a href="articles/lab-agent.html">Agent 怎样交付草稿</a></li><li><a href="articles/lab-inference.html">从 API 到推理引擎与显存</a></li><li><a href="articles/lab-train.html">训练一个会续写的小模型</a></li><li><a href="articles/lab-ml.html">回归、分类与聚类</a></li></ul></section>'
         out += '<section class="guide-intro"><h2>主线之后，按问题深入专题</h2><p>下面的专题按全书首次出现的位置排列，各专题内部也按目录顺序阅读。一个专题可能跨越应用与工程阶段；先读每篇标注的前置知识，不必一口气读完全部系列。</p><a href="map.html">查看完整章节与前置关系 →</a></section><nav class="guide-jumps" aria-label="进阶系列快速定位">'
         out += ''.join(f'<a href="#learn-{E(t["id"])}">{E(t["title"].split("：")[0])}</a>' for t in review['themes'])
         out += '</nav><div class="learning-series">'

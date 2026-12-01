@@ -130,6 +130,8 @@ for i, a in enumerate(A):
             related = [A[(i + 1) % N]['slug']]
     related = list(dict.fromkeys(related))
     sections.append(('关联阅读', '<ul>' + article_links(related) + '</ul>'))
+    if a.get('lab'):
+        sections.append(('实验脚本', '<p><a href="../assets/labs/ai_labs.py" download>下载 Python 实验脚本</a></p>'))
     refs = ''.join(f'<li><a href="{E(s["url"])}" rel="noreferrer">{E(s["title"])} ↗</a></li>' for s in a['sources'])
     sections.append(('资料与边界', f'<p>本文为原创知识讲解。类比和图示经过简化；示例数字不代表实测或报价。整理日期：{a["date"]}。文末列出对应技术的原始资料，具体功能与版本支持请以原文为准。</p><ul>{refs}</ul>'))
     toc = ''.join(f'<a href="#section-{j}">{E(title)}</a>' for j, (title, _) in enumerate(sections))
@@ -158,6 +160,8 @@ for i, a in enumerate(A):
         md += '\n'.join('| ' + ' | '.join(v.replace('|', '\\|') for v in row) + ' |' for row in table['rows'])
     md += f'\n\n## 读完先记住这一句\n\n{a.get("takeaway", a["summary"])}\n\n## 常见误区\n\n{a["pitfall"]}\n\n## 想一想\n\n{a["question"]}\n\n<details><summary>查看解释</summary>\n\n{a["answer"]}\n\n</details>\n\n## 关联阅读\n\n'
     md += '\n'.join(f'- [{BY_SLUG[s]["title"]}]({s}.md)' for s in related)
+    if a.get('lab'):
+        md += '\n\n[下载 Python 实验脚本](../assets/labs/ai_labs.py)'
     md += '\n\n## 原始资料\n\n' + '\n'.join(f'- [{s["title"]}]({s["url"]})' for s in a['sources'])
     md += '\n\n原创讲解；图示和类比经过简化，数字示例不代表实测。工具功能以对应版本官方资料为准。\n'
     (ROOT / 'content' / f'{a["slug"]}.md').write_text(md)
