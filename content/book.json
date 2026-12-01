@@ -277,6 +277,7 @@
             "agent-review-resume",
             "agent-tool-openapi",
             "agent-trace-debug",
+            "lab-agent-trace",
             "agent-network-payment"
           ]
         },
@@ -377,6 +378,7 @@
           "slugs": [
             "image-generation-control",
             "video-generation-consistency",
+            "physical-ai-world-model",
             "realtime-voice-agent"
           ]
         },
@@ -438,6 +440,7 @@
           "slugs": [
             "gpu-memory",
             "gpu-bottlenecks",
+            "gpu-cluster-scheduling",
             "prefill-decode",
             "latency-cost"
           ]
@@ -479,7 +482,8 @@
           "title": "同一个模型收到长短两份输入，时间花在哪？",
           "summary": "用同一模型对比短输入和长输入，把 API 流式返回、输入处理、输出生成和设备放在一次请求里观察。",
           "slugs": [
-            "lab-inference"
+            "lab-inference",
+            "lab-cpu-inference"
           ]
         }
       ]
@@ -584,7 +588,8 @@
           "summary": "保留调用标识、内容块和终态，建立可复查的兼容能力矩阵。",
           "slugs": [
             "api-stream-translation",
-            "api-compatibility-testing"
+            "api-compatibility-testing",
+            "model-structured-output"
           ]
         }
       ]
@@ -665,7 +670,8 @@
           "title": "动手实验：从字元统计到一个会续写的小模型",
           "summary": "用字符切分和相邻字符计数做一次完整的小型训练，对照训练前后的下一字符概率。",
           "slugs": [
-            "lab-train"
+            "lab-train",
+            "lab-tiny-transformer"
           ]
         }
       ]

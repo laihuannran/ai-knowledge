@@ -1,0 +1,8 @@
+{"torch": "2.9.0", "machine": "arm64", "device": "cpu", "seed": 7}
+{"before_loss": 3.1448, "before_output": "agent n n nghn \ngg"}
+{"step": 25, "probe_loss": 1.9676}
+{"step": 50, "probe_loss": 1.4311}
+{"step": 100, "probe_loss": 0.9223}
+{"after_output": "agent es revit rea"}
+{"input_tokens": 6, "output_tokens": 12, "first_ms_median": 0.054, "total_ms_median": 0.832}
+{"input_tokens": 71, "output_tokens": 12, "first_ms_median": 0.173, "total_ms_median": 2.234}
