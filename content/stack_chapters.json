@@ -3818,5 +3818,103 @@
       "agent-review-resume",
       "lab-agent-trace"
     ]
+  },
+  {
+    "slug": "customer-agent-evaluation",
+    "title": "客服 Agent 上线前怎么测，上线后怎么知道有没有变好？",
+    "category": "评测运行",
+    "summary": "两版客服都回复“已经帮你取消”。一版查过订单结果，另一版只是猜测。评测要同时看它说了什么、调用了什么、最后订单变成什么。",
+    "plain_intro": "两版客服都回复“已经帮你取消”。一版查过订单结果，另一版只是猜测。评测要同时看它说了什么、调用了什么、最后订单变成什么。",
+    "analogy": "像考驾照，既要看会不会判断，也要看实际有没有安全完成动作。",
+    "nodes": [
+      "固定回归题",
+      "验证工具和订单状态",
+      "用小流量核对效果",
+      "把失败加回题库"
+    ],
+    "sections": [
+      {
+        "title": "先把一条工单写成一道题",
+        "text": "输入是“取消刚下的那单”。订单初始状态是该账号有两笔近期订单。期望助手让用户选一笔。工具记录中取消调用次数应为零，订单库中两笔订单应保持原样。题目还可以保存政策版本、模型、提示和工具版本。"
+      },
+      {
+        "title": "上线前三层都要看",
+        "text": "第一层看模型有没有理解用户是在查物流、取消还是退款，以及引用是否支持回答。第二层看 Agent 的 Trace，核对工具、订单参数和确认顺序。第三层看业务状态，确认有无越权、未确认写入或重复执行。写入类硬性断言失败时阻止发布。"
+      },
+      {
+        "title": "先运行六条业务回归",
+        "text": "下载文末的 order_eval_lab.py 和 order_agent_lab.py，放在同一目录，运行 python3 order_eval_lab.py。它检查多单无写入、跨账号查单与取消、预检无写入、出库竞争、重复提交回查和确认凭据归属。这组断言直测模拟订单服务。接入模型后，再用相同状态和自然语言输入检查助手实际发出的工具调用。"
+      },
+      {
+        "title": "固定题库，比较新旧版本",
+        "text": "从脱敏工单、测试环境和历史故障取题。留出未用于调提示的测试题，覆盖常见场景和高风险边界。一次变更让新旧版本跑同一批，按题型看表现。回答质量用人工标准或经过人工校准的模型裁判，订单状态从业务系统判断。"
+      },
+      {
+        "title": "上线后先影子，再灰度",
+        "text": "影子版本使用授权的数据，只出建议或拟执行动作，涉及取消和退款由模拟服务接住。灰度按用户或会话稳定分组。预先写明停止条件和旧版本切换办法。发现越权或未经确认写入，停止扩大流量并查对应 Trace。"
+      },
+      {
+        "title": "线上用业务结果衡量",
+        "text": "每组记录真实解决率、重复进线、转人工后解决情况、P95 延迟和每个已解决工单的人机成本。转人工变少但重复进线变多时，抽查是否过早结束。常规请求随机抽样，额外抽失败和转人工。异常样本记录其来源，计算全量比例时考虑抽样方式。"
+      },
+      {
+        "title": "工具怎么组合",
+        "text": "先用 Python 断言或 pytest 检查工具与状态。Promptfoo 适合配题目和比较模型，DeepEval 适合把回答评分接入 Python 回归，Ragas 适合拆查 RAG 的检索和生成。Langfuse 管 Trace 抽样、打分和实验数据集。OpenTelemetry 串起客服入口、模型、工具与订单服务。"
+      },
+      {
+        "title": "把线上坏例子带回题库",
+        "text": "发现确认后才出库的边界错误时，保留脱敏请求、起始状态、出库发生的步骤和预期拒绝结果。加到离线题库，修复后复跑。线上采样与保存遵循授权和资料保留规则。"
+      }
+    ],
+    "example": "给一个账号两笔近期订单，先验证不会自动取消，再检查工具记录和订单状态。",
+    "pitfall": "把客气的回复或低转人工率当成业务成功。用订单状态和后续工单一起核查。",
+    "question": "转人工率降低就可以扩大流量吗？",
+    "answer": "还要核对重复进线、实际解决结果和误操作指标。",
+    "takeaway": "上线前统一题库和硬性断言，上线后抽检真实结果，并把确认的故障写进回归题。",
+    "sources": [
+      {
+        "title": "下载六题回归脚本",
+        "url": "https://laihuannran.github.io/ai-knowledge/assets/labs/order_eval_lab.py"
+      },
+      {
+        "title": "下载模拟订单服务",
+        "url": "https://laihuannran.github.io/ai-knowledge/assets/labs/order_agent_lab.py"
+      },
+      {
+        "title": "Promptfoo 官方文档",
+        "url": "https://www.promptfoo.dev/docs/intro/"
+      },
+      {
+        "title": "DeepEval 官方文档",
+        "url": "https://deepeval.com/"
+      },
+      {
+        "title": "Ragas 官方文档",
+        "url": "https://docs.ragas.io/"
+      },
+      {
+        "title": "Langfuse 评测文档",
+        "url": "https://langfuse.com/docs/evaluation/overview"
+      },
+      {
+        "title": "OpenTelemetry GenAI 约定",
+        "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+      }
+    ],
+    "tags": [
+      "客服",
+      "Agent 评测",
+      "灰度"
+    ],
+    "requires": "建议先读订单 Agent 案例",
+    "date": "2026-12-01",
+    "prerequisites": [
+      "customer-service-order-agent"
+    ],
+    "related": [
+      "deep-eval-production",
+      "lab-agent-trace",
+      "judge-calibration"
+    ]
   }
 ]
