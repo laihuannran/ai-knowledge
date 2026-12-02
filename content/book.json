@@ -723,7 +723,8 @@
           "slugs": [
             "enterprise-agent-case",
             "customer-service-order-agent",
-            "customer-agent-evaluation"
+            "customer-agent-evaluation",
+            "lab-order-conversation"
           ]
         },
         {
