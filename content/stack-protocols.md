@@ -137,6 +137,7 @@ MCP像查询窗口的接洽规则，A2A像部门间的任务交接，Skill像审
 - [多个部门共用工具，MCP 网关管什么？](mcp-gateway.md)
 - [A2A 任务：消息、状态与产物怎样交接](a2a-task-lifecycle.md)
 - [Skills 加载：把工作知识按需送入上下文](skills-loading.md)
+- [Agent 连接器是什么？从 GitHub 授权到读 PR](agent-connectors.md)
 
 ## 原始资料
 

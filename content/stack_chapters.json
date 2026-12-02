@@ -1335,7 +1335,8 @@
       "stack-agent-frameworks",
       "mcp-gateway",
       "a2a-task-lifecycle",
-      "skills-loading"
+      "skills-loading",
+      "agent-connectors"
     ],
     "level": "深入",
     "comparison": {
@@ -3979,6 +3980,105 @@
     ],
     "related": [
       "customer-service-order-agent"
+    ]
+  },
+  {
+    "slug": "agent-connectors",
+    "title": "Agent 连接器是什么？从 GitHub 授权到读 PR",
+    "category": "应用技术栈",
+    "summary": "你想让助手写一份 PR 周报。它先要能连到 GitHub，还要知道用哪个账号、能读哪些仓库、可以调用什么工具。连接器把这些环节接到一起。",
+    "plain_intro": "你想让助手写一份 PR 周报。它先要能连到 GitHub，还要知道用哪个账号、能读哪些仓库、可以调用什么工具。连接器把这些环节接到一起。",
+    "analogy": "给周报编辑一张只允许查资料的工作证，再告诉他哪些仓库可以看。",
+    "nodes": [
+      "选择 GitHub 连接器",
+      "完成账号授权",
+      "分配读 PR 工具",
+      "读取记录并写周报"
+    ],
+    "sections": [
+      {
+        "title": "先认清界面里的三个东西",
+        "text": "GitHub 连接器定义一组操作，例如读仓库、查 Issue、读 PR。账号连接记录某位用户或工作空间用什么身份访问 GitHub。Agent 的资源配置再决定这次可以用哪些工具。看到“未连接”和“11 个工具”可以同时成立：工具已经定义，账号授权还没完成。"
+      },
+      {
+        "title": "从浏览器授权走到一次 PR 查询",
+        "text": "用户在浏览器选择账号并完成授权。平台在后端保存账号连接和凭据。助手收到“总结本周合并的 PR”后，运行时先按当前用户和 Agent 配置选定连接，再调用读取工具。工具业务参数包含仓库和筛选条件，凭据由后端按访问策略使用。返回的标题、状态和链接供助手整理。"
+      },
+      {
+        "title": "Composio：工具包、授权账号和会话",
+        "text": "Composio 把这三项分为 Toolkit、Connected Account 和 Session。工具包定义工具与参数，账号连接保存授权，会话可选择账号并限制暴露的工具。官方文档也列出了续期、停用和撤销相关操作。适合参考中台怎样组织连接器目录。"
+      },
+      {
+        "title": "GitHub MCP Server：把 PR API 封装成工具",
+        "text": "官方实现按仓库、Issue、PR 等组织工具集。可配置启用哪些工具或采用只读模式。读 PR 源码时，可以顺着工具定义、参数解析、调用 GitHub API、构造结果这几步走。只读工具仍需遵守 GitHub 的账户与仓库权限。"
+      },
+      {
+        "title": "n8n：把凭据配置和执行节点分开",
+        "text": "GitHub OAuth 凭据源码声明授权地址、Token 地址和授权范围。凭据定义决定界面字段与认证方式，节点用绑定的凭据发起请求。这个例子适合了解配置怎样进入运行时。实际对接时按业务需要申请范围。"
+      },
+      {
+        "title": "MCP、Skill 和连接器怎样配合",
+        "text": "连接器管理接入和账号，MCP 可以作为运行时调用工具的协议。Skill 写 PR 周报的步骤，比如先查合并记录，再按模块归类，最后附出处。连接器也可以封装 HTTP API，具体取决于应用实现。"
+      },
+      {
+        "title": "给可读不可写的 PR 助手做验收",
+        "text": "先用授权账号查一个可访问的仓库，再尝试查询无权访问的仓库，最后撤销授权后重跑。核对工具配置限制了写操作，后端仍校验每次调用和账号归属，失败时说明重新授权或请求访问。日志保留请求编号、工具名和结果类别，避免写入凭据。"
+      },
+      {
+        "title": "哪些项目用来参考",
+        "text": "GitHub API 查询快照，2026-12-02：n8n 212,786 Star，GitHub MCP Server 34,903 Star，Composio 31,393 Star。数值反映仓库关注度。本文对照官方源码和文档，PR 周报是说明用案例。"
+      }
+    ],
+    "example": "周报助手只需要读 PR 和提交记录，给它分配这两项工具，再用授权账号验证仓库范围。",
+    "pitfall": "看到工具已配置就认为任意账号能访问。执行前要校验所选账号和目标仓库。",
+    "question": "连接器有 11 个工具，Agent 是否都能调用？",
+    "answer": "看本 Agent 分配的工具范围、所选账号和目标资源权限。",
+    "takeaway": "工具配置决定能提哪些操作，账号和资源授权决定本次调用能否执行。",
+    "sources": [
+      {
+        "title": "Composio 工具包",
+        "url": "https://docs.composio.dev/docs/toolkits"
+      },
+      {
+        "title": "Composio 账号授权",
+        "url": "https://docs.composio.dev/docs/auth-configuration/connected-accounts"
+      },
+      {
+        "title": "Composio 会话连接",
+        "url": "https://docs.composio.dev/docs/sessions/connections"
+      },
+      {
+        "title": "GitHub MCP Server",
+        "url": "https://github.com/github/github-mcp-server"
+      },
+      {
+        "title": "GitHub PR 工具源码",
+        "url": "https://github.com/github/github-mcp-server/blob/main/pkg/github/pullrequests.go"
+      },
+      {
+        "title": "n8n GitHub OAuth 凭据源码",
+        "url": "https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/credentials/GithubOAuth2Api.credentials.ts"
+      },
+      {
+        "title": "n8n 凭据开发文档",
+        "url": "https://docs.n8n.io/connect/create-nodes/build-your-node/reference/credentials-files.md"
+      }
+    ],
+    "tags": [
+      "连接器",
+      "授权",
+      "MCP",
+      "GitHub"
+    ],
+    "requires": "建议先读 MCP 网关",
+    "date": "2026-12-02",
+    "prerequisites": [
+      "mcp-gateway"
+    ],
+    "related": [
+      "stack-protocols",
+      "skills-loading",
+      "agent-tool-openapi"
     ]
   }
 ]

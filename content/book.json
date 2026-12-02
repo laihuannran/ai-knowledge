@@ -237,7 +237,8 @@
             "mcp-session-lifecycle",
             "mcp-tools-contract",
             "mcp-auth-governance",
-            "mcp-gateway"
+            "mcp-gateway",
+            "agent-connectors"
           ]
         },
         {
